@@ -1,0 +1,217 @@
+:root{
+    --bg-deep: #0c0f14;
+    --card-bg: #151a22;
+    --key-bg: #1e2530;
+    --key-hover: #27303f;
+    --util-bg: #252d3a;
+    --accent: #d97724;
+    --accent-soft: rgba(217,119,36,0.16);
+    --done: #1f8a5b;
+    --text-main: #f3f6fa;
+    --text-sub: #8d99ab;
+    --border: rgba(255,255,255,0.08);
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+.ambient-glow{
+    position: fixed;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217,119,36,0.22),transparent 70%);
+    top: 12%;
+    pointer-events: none;
+    filter: blur(18px);
+}
+
+.calc-card{
+    width: min(92vw, 356px);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.06);
+    position: relative;
+    z-index: 1;
+}
+
+.card-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.title-group{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-head h1{
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.head-actions{
+    display: flex;
+    gap: 6px;
+}
+
+.pill-btn, .text-btn{
+    background: var(--key-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pill-btn:hover{
+    background: var(--key-hover);
+}
+
+.display-box{
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    text-align: right;
+}
+
+.live-expr{
+    min-height: 18px;
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow-x: auto;
+}
+
+.live-preview{
+    min-height: 18px;
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-top: 2px;
+}
+
+.main-screen{
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 2.15rem;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+    margin-top: 4px;
+}
+
+.drawer{
+    background: var(--key-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    max-height: 145px;
+    overflow-y: auto;
+}
+
+.drawer.closed{
+    display: none;
+}
+
+.drawer-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+}
+
+.text-btn{
+    padding: 2px 8px;
+    background: transparent;
+}
+
+.log-list{
+    list-style: none;
+    font-size: 0.82rem;
+}
+
+.log-list li{
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 2px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.log-list li:last-child{
+    border-bottom: none;
+}
+
+.pad{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn{
+    height: 52px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--key-bg);
+    color: var(--text-main);
+    font-size: 1.08rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.07s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover{
+    background: var(--key-hover);
+}
+
+.btn:active{
+    transform: scale(0.95);
+}
+
+.btn-utility{
+    background: var(--util-bg);
+    color: #f0b675;
+}
+
+.btn-op{
+    background: var(--accent-soft);
+    color: #f39a48;
+    border-color: rgba(217, 119, 36, 0.35);
+    font-size: 1.25rem;
+}
+
+.btn-equal{
+    background: var(--done);
+    color: #ffffff;
+    border-color: transparent;
+    font-size: 1.3rem;
+}
